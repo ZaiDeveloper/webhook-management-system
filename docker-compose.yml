@@ -1,0 +1,91 @@
+version: "3.8"
+
+services:
+  # PHP Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webhook-system-app
+    container_name: webhook-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./.docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - webhook-network
+
+  # Nginx Web Server
+  nginx:
+    image: nginx:alpine
+    container_name: webhook-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./.docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - webhook-network
+    depends_on:
+      - app
+
+  # Database
+  db:
+    image: mysql:8.0
+    container_name: webhook-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-webhook_system}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - webhook-network
+
+  # Redis
+  redis:
+    image: redis:alpine
+    container_name: webhook-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - webhook-network
+
+  # Queue Worker
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webhook-system-worker
+    container_name: webhook-worker
+    restart: unless-stopped
+    working_dir: /var/www
+    command: php artisan queue:work --queue=webhooks,default --tries=3 --timeout=90
+    volumes:
+      - ./:/var/www
+      - ./.docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - webhook-network
+    depends_on:
+      - app
+      - db
+      - redis
+
+networks:
+  webhook-network:
+    driver: bridge
+
+volumes:
+  db-data:
+  redis-data:

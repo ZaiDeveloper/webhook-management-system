@@ -1,0 +1,1105 @@
+{
+    "info": {
+        "_postman_id": "d68894b3-6fd1-40ad-8238-55d3beaaa4ea",
+        "name": "Webhook Management System API",
+        "description": "Complete API collection for Webhook Management System with detailed documentation, request examples, and response samples for all endpoints.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "description": "Authentication endpoints for client registration, login, and API key management.",
+            "item": [
+                {
+                    "name": "Register Client",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.api_key) {",
+                                    "    pm.environment.set(\"api_key\", jsonData.data.api_key);",
+                                    "    console.log(\"API Key saved:\", jsonData.data.api_key);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "description": "Response format"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "description": "Request body format"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Test Client\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/register",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "register"]
+                        },
+                        "description": "Register a new client account and receive an API key.\n\n**Request Body:**\n- `name` (string, required): Client name\n- `email` (string, required): Unique email address\n- `password` (string, required): Minimum 8 characters\n\n**Response:** Returns client details and API key with `wh_live_` or `wh_test_` prefix.\n\n**Note:** Save the API key securely - it won't be shown again!"
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"Test Client\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/auth/register",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "auth", "register"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Client registered.\",\n    \"data\": {\n        \"client\": {\n            \"id\": \"019c4df7-788f-7167-8b03-af4bebcc1569\",\n            \"name\": \"Test Client\",\n            \"email\": \"test@example.com\",\n            \"rate_limit\": 100,\n            \"is_active\": true,\n            \"created_at\": \"2026-02-12T05:00:00.000000Z\"\n        },\n        \"api_key\": \"wh_live_LD3LzzbwETk2smC55rmjd416FBcBUaEE\",\n        \"note\": \"Please save your API Key securely. It will not be shown again.\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Login Client",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.api_key) {",
+                                    "    pm.environment.set(\"api_key\", jsonData.data.api_key);",
+                                    "    console.log(\"API Key saved:\", jsonData.data.api_key);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "login"]
+                        },
+                        "description": "Login with email and password to get a new API key.\n\n**Request Body:**\n- `email` (string, required): Registered email\n- `password` (string, required): Account password\n\n**Response:** Returns client details and a new API key.\n\n**Note:** Each login generates a NEW API key and invalidates the previous one."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/auth/login",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "auth", "login"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Login successful.\",\n    \"data\": {\n        \"client\": {\n            \"id\": \"019c4df7-788f-7167-8b03-af4bebcc1569\",\n            \"name\": \"Test Client\",\n            \"email\": \"test@example.com\",\n            \"rate_limit\": 100,\n            \"is_active\": true,\n            \"created_at\": \"2026-02-12T05:00:00.000000Z\"\n        },\n        \"api_key\": \"wh_live_71dJqBhiQNSfysv2DjNHBXdrI4WDgblb\",\n        \"note\": \"A new API Key has been generated for this session.\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Refresh API Key",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.api_key) {",
+                                    "    pm.environment.set(\"api_key\", jsonData.data.api_key);",
+                                    "    console.log(\"New API Key saved:\", jsonData.data.api_key);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/auth/refresh-key",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "auth", "refresh-key"]
+                        },
+                        "description": "Rotate/refresh your current API key. Requires authentication.\n\n**Authentication:** Bearer token (current API key)\n\n**Response:** Returns a new API key.\n\n**Note:** The old API key will be invalidated immediately."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/auth/refresh-key",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "auth", "refresh-key"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"API key rotated.\",\n    \"data\": {\n        \"api_key\": \"wh_live_Dc55szxRix613wuaaM5FvAFAeNJbvBBg\"\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Webhooks",
+            "description": "Manage webhook endpoints - create, update, enable, disable, test, and rotate secrets.",
+            "item": [
+                {
+                    "name": "List Webhooks",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "webhooks"]
+                        },
+                        "description": "Get a paginated list of all webhook endpoints for the authenticated client.\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns paginated list of webhooks with their configuration.\n\n**Pagination:** 10 items per page by default."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/webhooks",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "webhooks"]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Webhooks retrieved.\",\n    \"data\": [\n        {\n            \"id\": \"019c4fe1-0eda-7356-aeb9-0e7cdc6c0cff\",\n            \"url\": \"https://webhook.site/unique-url\",\n            \"events\": [\n                \"order.created\",\n                \"payment.succeeded\"\n            ],\n            \"description\": \"Production endpoint\",\n            \"metadata\": {\n                \"env\": \"production\"\n            },\n            \"is_active\": true,\n            \"consecutive_failures\": 0,\n            \"created_at\": \"2026-02-12T03:24:35.000000Z\"\n        }\n    ],\n    \"pagination\": {\n        \"current_page\": 1,\n        \"last_page\": 1,\n        \"total_record\": 1,\n        \"page_size\": 10,\n        \"has_more_page\": false\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Register Webhook Endpoint",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.endpoint && jsonData.data.endpoint.id) {",
+                                    "    pm.environment.set(\"webhook_id\", jsonData.data.endpoint.id);",
+                                    "    console.log(\"Webhook ID saved:\", jsonData.data.endpoint.id);",
+                                    "}",
+                                    "if (jsonData.data && jsonData.data.secret) {",
+                                    "    console.log(\"Webhook Secret:\", jsonData.data.secret);",
+                                    "    console.log(\"SAVE THIS SECRET - it won't be shown again!\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"url\": \"https://webhook.site/unique-url\",\n    \"events\": [\"order.created\", \"payment.succeeded\"],\n    \"description\": \"Production endpoint\",\n    \"metadata\": {\n        \"env\": \"production\",\n        \"team\": \"backend\"\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "webhooks"]
+                        },
+                        "description": "Register a new webhook endpoint to receive events.\n\n**Request Body:**\n- `url` (string, required): HTTPS URL endpoint (must be reachable and unique)\n- `events` (array, required): Array of event types to subscribe to\n  - Available: `order.created`, `order.updated`, `order.cancelled`, `payment.succeeded`, `payment.failed`, `user.created`\n- `description` (string, optional): Human-readable description\n- `metadata` (object, optional): Custom key-value pairs for your reference\n\n**Response:** Returns endpoint details and a secret for HMAC signature verification.\n\n**Important:** Save the secret! It's shown only once and used to verify webhook signatures."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"url\": \"https://webhook.site/unique-url\",\n    \"events\": [\"order.created\", \"payment.succeeded\"],\n    \"description\": \"Production endpoint\",\n    \"metadata\": {\n        \"env\": \"production\"\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/webhooks",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "webhooks"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Webhook endpoint created.\",\n    \"data\": {\n        \"endpoint\": {\n            \"id\": \"019c4fe1-0eda-7356-aeb9-0e7cdc6c0cff\",\n            \"url\": \"https://webhook.site/unique-url\",\n            \"events\": [\n                \"order.created\",\n                \"payment.succeeded\"\n            ],\n            \"description\": \"Production endpoint\",\n            \"metadata\": {\n                \"env\": \"production\"\n            },\n            \"is_active\": true,\n            \"consecutive_failures\": 0,\n            \"created_at\": \"2026-02-12T03:24:35.000000Z\"\n        },\n        \"secret\": \"wh_sec_Ab3xY9zKmNpQrStUvWxYz0123456789\",\n        \"note\": \"Please save this secret. It will not be shown again.\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Webhook Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "webhooks", "{{webhook_id}}"]
+                        },
+                        "description": "Get detailed information about a specific webhook endpoint.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns complete webhook configuration (except secret)."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Webhook",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"events\": [\"order.created\", \"payment.succeeded\", \"order.cancelled\"],\n    \"description\": \"Updated production endpoint\",\n    \"metadata\": {\n        \"env\": \"production\",\n        \"version\": \"v2\"\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "webhooks", "{{webhook_id}}"]
+                        },
+                        "description": "Update webhook endpoint configuration.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Request Body:**\n- `events` (array, optional): New list of events to subscribe to\n- `description` (string, optional): Updated description\n- `metadata` (object, optional): Updated metadata\n\n**Note:** URL cannot be changed. Create a new webhook if you need a different URL."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Webhook",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "webhooks", "{{webhook_id}}"]
+                        },
+                        "description": "Delete (soft delete) a webhook endpoint.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Confirmation message.\n\n**Note:** This is a soft delete. The endpoint is marked as deleted but data is retained."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Enable Webhook",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/enable",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "webhooks",
+                                "{{webhook_id}}",
+                                "enable"
+                            ]
+                        },
+                        "description": "Enable a disabled webhook endpoint.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**Effect:** \n- Sets `is_active = true`\n- Resets `consecutive_failures` to 0\n- Endpoint will start receiving events again\n\n**Use Case:** Re-enable an endpoint that was auto-disabled due to failures or manually disabled."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Disable Webhook",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/disable",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "webhooks",
+                                "{{webhook_id}}",
+                                "disable"
+                            ]
+                        },
+                        "description": "Disable a webhook endpoint temporarily.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**Effect:**\n- Sets `is_active = false`\n- Endpoint will stop receiving events\n- Configuration is preserved\n\n**Use Case:** Temporarily stop webhooks during maintenance or debugging."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Rotate Webhook Secret",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/rotate-secret",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "webhooks",
+                                "{{webhook_id}}",
+                                "rotate-secret"
+                            ]
+                        },
+                        "description": "Rotate the webhook secret for enhanced security.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns the new secret.\n\n**Important:**\n- Old secret remains valid for 24 hours (dual-secret support)\n- Update your verification logic with the new secret within 24 hours\n- After 24 hours, only the new secret will work\n\n**Security Best Practice:** Rotate secrets periodically (e.g., every 90 days)."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/rotate-secret",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "webhooks",
+                                        "{{webhook_id}}",
+                                        "rotate-secret"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Webhook secret rotated.\",\n    \"data\": {\n        \"secret\": \"wh_sec_Xy9zKmNpQrStUvWxYz0123456789Ab\",\n        \"note\": \"Old secret remains valid for 24 hours.\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Test Webhook",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.delivery_id) {",
+                                    "    pm.environment.set(\"delivery_id\", jsonData.data.delivery_id);",
+                                    "    console.log(\"Test delivery ID:\", jsonData.data.delivery_id);",
+                                    "    console.log(\"Check delivery logs to see test webhook result\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/test",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "webhooks",
+                                "{{webhook_id}}",
+                                "test"
+                            ]
+                        },
+                        "description": "Send a test webhook to verify endpoint configuration.\n\n**Path Parameters:**\n- `webhook_id` (UUID, required): The webhook endpoint ID\n\n**Authentication:** Required (Bearer token)\n\n**What happens:**\n1. Creates a test delivery with event type `test.webhook`\n2. Sends a sample payload to your endpoint\n3. Includes proper HMAC signature for verification testing\n4. Returns delivery ID to track results\n\n**Test Payload:**\n```json\n{\n  \"message\": \"This is a test webhook\",\n  \"timestamp\": \"2026-02-12T05:00:00Z\",\n  \"test\": true\n}\n```\n\n**Use Case:** Verify your endpoint can receive and process webhooks correctly."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/webhooks/{{webhook_id}}/test",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "webhooks",
+                                        "{{webhook_id}}",
+                                        "test"
+                                    ]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Test webhook sent.\",\n    \"data\": {\n        \"delivery_id\": \"019c5001-abcd-7890-9999-123456789abc\",\n        \"status\": \"pending\",\n        \"message\": \"Test webhook dispatched. Check delivery logs for results.\"\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Events",
+            "description": "Trigger events that will be sent to all subscribed webhook endpoints.",
+            "item": [
+                {
+                    "name": "List Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/events",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "events"]
+                        },
+                        "description": "Get event history (placeholder endpoint for demo).\n\n**Authentication:** Required (Bearer token)\n\n**Note:** Full event history feature not implemented in this version."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Trigger Event",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "console.log(\"Event triggered successfully!\");",
+                                    "console.log(\"Webhooks will be dispatched to all subscribed endpoints\");"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": \"evt_1234567890\",\n    \"event\": \"order.created\",\n    \"timestamp\": \"2025-02-08T14:30:00Z\",\n    \"data\": {\n        \"order_id\": \"ord_abc123\",\n        \"customer_id\": \"cus_xyz789\",\n        \"amount\": 99.99,\n        \"currency\": \"USD\",\n        \"status\": \"pending\"\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/events",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "events"]
+                        },
+                        "description": "Trigger an event that will be sent to all webhook endpoints subscribed to this event type.\n\n**Request Body:**\n- `event` (string, required): Event type from enum\n  - Available: `order.created`, `order.updated`, `order.cancelled`, `payment.succeeded`, `payment.failed`, `user.created`\n- `data` (object, required): Event payload (max 100KB)\n  - Can contain any valid JSON structure\n  - Will be sent as-is to webhook endpoints\n\n**What happens:**\n1. System finds all active endpoints subscribed to this event\n2. Creates webhook deliveries for each endpoint\n3. Dispatches jobs to send webhooks asynchronously\n4. Returns summary of triggered webhooks\n\n**Rate Limit:** 100 events/minute per client"
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"event\": \"order.created\",\n    \"data\": {\n        \"order_id\": \"ORD-12345\",\n        \"amount\": 150.50\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/events",
+                                    "host": ["{{base_url}}"],
+                                    "path": ["api", "v1", "events"]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Event triggered successfully.\",\n    \"data\": {\n        \"event_type\": \"order.created\",\n        \"webhooks_triggered\": 3,\n        \"delivery_ids\": [\n            \"019c5001-1111-7890-aaaa-111111111111\",\n            \"019c5001-2222-7890-bbbb-222222222222\",\n            \"019c5001-3333-7890-cccc-333333333333\"\n        ]\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Deliveries",
+            "description": "View webhook delivery history, retry failed deliveries, and access detailed logs.",
+            "item": [
+                {
+                    "name": "List Deliveries",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/deliveries?status=failed&endpoint_id={{webhook_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "deliveries"],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "failed",
+                                    "description": "Filter by status: delivered, failed, pending"
+                                },
+                                {
+                                    "key": "endpoint_id",
+                                    "value": "{{webhook_id}}",
+                                    "description": "Filter by specific webhook endpoint"
+                                }
+                            ]
+                        },
+                        "description": "Get paginated list of webhook deliveries with optional filtering.\n\n**Authentication:** Required (Bearer token)\n\n**Query Parameters:**\n- `status` (string, optional): Filter by delivery status\n  - Values: `delivered`, `failed`, `pending`\n- `endpoint_id` (UUID, optional): Filter by specific webhook endpoint\n\n**Response:** Returns paginated deliveries with status, attempts, and timestamps.\n\n**Use Case:** Monitor delivery status, identify failed webhooks for debugging."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Delivery Details",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.id) {",
+                                    "    pm.environment.set(\"delivery_id\", jsonData.data.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/deliveries/{{delivery_id}}",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "deliveries",
+                                "{{delivery_id}}"
+                            ]
+                        },
+                        "description": "Get detailed information about a specific webhook delivery.\n\n**Path Parameters:**\n- `delivery_id` (UUID, required): The webhook delivery ID\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns:\n- Delivery status and metadata\n- Event payload\n- Number of attempts\n- Error messages (if any)\n- All delivery attempt logs\n\n**Use Case:** Debug failed deliveries, verify successful deliveries."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Retry Delivery",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/deliveries/{{delivery_id}}/retry",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "deliveries",
+                                "{{delivery_id}}",
+                                "retry"
+                            ]
+                        },
+                        "description": "Manually retry a failed webhook delivery.\n\n**Path Parameters:**\n- `delivery_id` (UUID, required): The webhook delivery ID\n\n**Authentication:** Required (Bearer token)\n\n**Requirements:**\n- Delivery must have status `failed`\n- Webhook endpoint must be active\n\n**Effect:**\n- Resets delivery to `pending` status\n- Dispatches new job to attempt delivery\n- Respects exponential backoff if previous attempts exist\n\n**Use Case:** Retry after fixing endpoint issues or temporary failures."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/deliveries/{{delivery_id}}/retry",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "deliveries",
+                                        "{{delivery_id}}",
+                                        "retry"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Delivery retry queued.\",\n    \"data\": {\n        \"delivery_id\": \"019c5001-abcd-7890-9999-123456789abc\",\n        \"status\": \"pending\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Delivery Logs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/deliveries/{{delivery_id}}/logs",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "deliveries",
+                                "{{delivery_id}}",
+                                "logs"
+                            ]
+                        },
+                        "description": "Get detailed logs for all delivery attempts.\n\n**Path Parameters:**\n- `delivery_id` (UUID, required): The webhook delivery ID\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns array of logs, each containing:\n- Attempt number\n- HTTP status code\n- Request headers and body\n- Response headers and body\n- Duration in milliseconds\n- Error message (if any)\n- Timestamp\n\n**Use Case:** \n- Debug delivery failures\n- Verify request/response data\n- Analyze performance issues\n- Troubleshoot signature verification problems"
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/deliveries/{{delivery_id}}/logs",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "deliveries",
+                                        "{{delivery_id}}",
+                                        "logs"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Delivery logs retrieved.\",\n    \"data\": {\n        \"delivery_id\": \"019c5001-abcd-7890-9999-123456789abc\",\n        \"logs\": [\n            {\n                \"id\": \"019c5002-log1-7890-aaaa-111111111111\",\n                \"attempt_number\": 1,\n                \"http_status_code\": 200,\n                \"request_headers\": {\n                    \"Content-Type\": \"application/json\",\n                    \"User-Agent\": \"WebhookSystem/1.0\",\n                    \"X-Webhook-Signature\": \"sha256=abcd1234...\"\n                },\n                \"request_body\": {\n                    \"order_id\": \"ORD-12345\",\n                    \"amount\": 150.50\n                },\n                \"response_headers\": {\n                    \"Content-Type\": \"application/json\"\n                },\n                \"response_body\": {\"status\": \"received\"},\n                \"duration_ms\": 245,\n                \"error_message\": null,\n                \"created_at\": \"2026-02-12T05:00:00.000000Z\"\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Analytics",
+            "description": "Get insights into webhook performance, success rates, and identify problematic endpoints.",
+            "item": [
+                {
+                    "name": "Dashboard Overview",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/analytics/overview",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "analytics", "overview"]
+                        },
+                        "description": "Get comprehensive dashboard analytics for the last 24 hours.\n\n**Authentication:** Required (Bearer token)\n\n**Response Includes:**\n\n**Last 24 Hours Stats:**\n- Total deliveries count\n- Delivered, failed, pending counts\n- Success rate percentage\n- Average delivery time in milliseconds\n\n**Failed Deliveries:**\n- Recent failed deliveries requiring attention (last 10)\n- Includes error messages and timestamps\n\n**Disabled Endpoints:**\n- List of auto-disabled endpoints\n- Shows consecutive failures count\n\n**Slowest Endpoints:**\n- Top 5 endpoints by average response time\n- Helps identify performance issues\n\n**Most Active Endpoints:**\n- Top 5 endpoints by delivery volume\n- Shows successful delivery counts\n\n**Use Case:** Monitor webhook health, identify issues, optimize performance."
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/analytics/overview",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "analytics",
+                                        "overview"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Analytics overview retrieved.\",\n    \"data\": {\n        \"last_24h\": {\n            \"total_deliveries\": 150,\n            \"delivered\": 145,\n            \"failed\": 3,\n            \"pending\": 2,\n            \"success_rate\": 96.67,\n            \"avg_delivery_time_ms\": 234.56\n        },\n        \"failed_deliveries\": [\n            {\n                \"id\": \"019c5001-fail-7890-aaaa-111111111111\",\n                \"webhook_endpoint_id\": \"019c4fe1-0eda-7356-aeb9-0e7cdc6c0cff\",\n                \"event_type\": \"order.created\",\n                \"error_message\": \"Connection timeout\",\n                \"attempts\": 3,\n                \"created_at\": \"2026-02-12T04:30:00.000000Z\"\n            }\n        ],\n        \"disabled_endpoints\": [\n            {\n                \"id\": \"019c4fe1-disabled-7356-aeb9-0e7cdc6c0cff\",\n                \"url\": \"https://old-endpoint.com/webhook\",\n                \"consecutive_failures\": 10,\n                \"updated_at\": \"2026-02-12T03:00:00.000000Z\"\n            }\n        ],\n        \"slowest_endpoints\": [\n            {\n                \"endpoint_id\": \"019c4fe1-slow-7356-aeb9-0e7cdc6c0cff\",\n                \"endpoint_url\": \"https://slow-endpoint.com/webhook\",\n                \"avg_duration_ms\": 2340.5,\n                \"total_requests\": 45\n            }\n        ],\n        \"most_active_endpoints\": [\n            {\n                \"webhook_endpoint_id\": \"019c4fe1-active-7356-aeb9-0e7cdc6c0cff\",\n                \"endpoint_url\": \"https://active-endpoint.com/webhook\",\n                \"delivery_count\": 87,\n                \"successful_count\": 85\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Success Rate Over Time",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/analytics/success-rate?period=7d",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "analytics", "success-rate"],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "7d",
+                                    "description": "Time period: 1d (hourly), 7d (daily), 30d (daily)"
+                                }
+                            ]
+                        },
+                        "description": "Get success rate metrics over time for trend analysis.\n\n**Authentication:** Required (Bearer token)\n\n**Query Parameters:**\n- `period` (string, optional): Time period for analysis\n  - `1d`: Last 1 day with hourly breakdown\n  - `7d`: Last 7 days with daily breakdown (default)\n  - `30d`: Last 30 days with daily breakdown\n\n**Response:** Returns time-series data with:\n- Period timestamp\n- Total deliveries\n- Delivered count\n- Failed count\n- Pending count\n- Success rate percentage\n\n**Use Case:**\n- Create charts/graphs for monitoring\n- Identify trends and patterns\n- Detect degradation in webhook reliability\n- Generate reports for stakeholders"
+                    },
+                    "response": [
+                        {
+                            "name": "Success - 7 Days",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/analytics/success-rate?period=7d",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "analytics",
+                                        "success-rate"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "period",
+                                            "value": "7d"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Success rate retrieved.\",\n    \"data\": {\n        \"period\": \"7d\",\n        \"data\": [\n            {\n                \"period\": \"2026-02-05\",\n                \"total\": 120,\n                \"delivered\": 115,\n                \"failed\": 3,\n                \"pending\": 2,\n                \"success_rate\": 95.83\n            },\n            {\n                \"period\": \"2026-02-06\",\n                \"total\": 135,\n                \"delivered\": 132,\n                \"failed\": 2,\n                \"pending\": 1,\n                \"success_rate\": 97.78\n            },\n            {\n                \"period\": \"2026-02-07\",\n                \"total\": 150,\n                \"delivered\": 145,\n                \"failed\": 5,\n                \"pending\": 0,\n                \"success_rate\": 96.67\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Failed Endpoints",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/analytics/failed-endpoints",
+                            "host": ["{{base_url}}"],
+                            "path": [
+                                "api",
+                                "v1",
+                                "analytics",
+                                "failed-endpoints"
+                            ]
+                        },
+                        "description": "Get list of webhook endpoints with delivery failures.\n\n**Authentication:** Required (Bearer token)\n\n**Response:** Returns endpoints with failures, including:\n- Endpoint ID and URL\n- Active status\n- Consecutive failures count\n- Total deliveries count\n- Failed deliveries count\n- Failure rate percentage\n- Last failure timestamp\n\n**Sorted By:** Failure count (descending)\n\n**Use Case:**\n- Identify problematic endpoints\n- Prioritize troubleshooting efforts\n- Contact endpoint owners for fixes\n- Decide whether to disable unreliable endpoints"
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/analytics/failed-endpoints",
+                                    "host": ["{{base_url}}"],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "analytics",
+                                        "failed-endpoints"
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Failed endpoints retrieved.\",\n    \"data\": {\n        \"endpoints\": [\n            {\n                \"id\": \"019c4fe1-fail-7356-aeb9-0e7cdc6c0cff\",\n                \"url\": \"https://problematic-endpoint.com/webhook\",\n                \"is_active\": false,\n                \"consecutive_failures\": 10,\n                \"total_deliveries\": 50,\n                \"failed_count\": 15,\n                \"failure_rate\": 30.0,\n                \"last_failure_at\": \"2026-02-12T04:45:00.000000Z\"\n            },\n            {\n                \"id\": \"019c4fe1-fail2-7356-aeb9-0e7cdc6c0cff\",\n                \"url\": \"https://slow-endpoint.com/webhook\",\n                \"is_active\": true,\n                \"consecutive_failures\": 3,\n                \"total_deliveries\": 120,\n                \"failed_count\": 8,\n                \"failure_rate\": 6.67,\n                \"last_failure_at\": \"2026-02-12T03:30:00.000000Z\"\n            }\n        ],\n        \"total_count\": 2\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{api_key}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        },
+        {
+            "key": "api_key",
+            "value": "",
+            "type": "string",
+            "description": "Your API key (wh_live_xxx or wh_test_xxx)"
+        },
+        {
+            "key": "webhook_id",
+            "value": "",
+            "type": "string",
+            "description": "Webhook endpoint UUID"
+        },
+        {
+            "key": "delivery_id",
+            "value": "",
+            "type": "string",
+            "description": "Webhook delivery UUID"
+        }
+    ]
+}
